@@ -22,7 +22,7 @@ A standard job gives up at the first error. The consequences are bigger than the
 ## What Phoenix does
 
 ```mermaid
-flowchart LR
+flowchart TB
   A[Job starts] --> B{Did it work?}
   B -- Yes --> C[Changes are saved<br>Job finished]
   B -- No --> D[Changes are undone<br>Error is logged]
