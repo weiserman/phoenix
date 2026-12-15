@@ -18,8 +18,8 @@ Create a class that inherits from `ZCL_PHOENIX_BASE` and redefine `process`:
 ```abap
 CLASS zcl_my_job DEFINITION PUBLIC INHERITING FROM zcl_phoenix_base FINAL CREATE PUBLIC.
   PUBLIC SECTION.
-    "! <p class="shorttext synchronized" lang="en">Company Code</p>
-    DATA company_code TYPE zmy_company_code.        " becomes a job parameter
+    " Company code, becomes a job parameter
+    DATA company_code TYPE zmy_company_code.
 
     METHODS zif_phoenix~process REDEFINITION.
 ENDCLASS.

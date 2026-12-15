@@ -17,11 +17,11 @@ Inherit from `ZCL_PHOENIX_BASE` and redefine `zif_phoenix~process`. It is abstra
 
 ### Parameters
 
-Every public attribute that is not read-only is a job parameter. Give it a DDIC type and an ABAP Doc short text.
+Every public attribute that is not read-only is a job parameter. Give it a DDIC type and a comment that explains it.
 
 ```abap
 PUBLIC SECTION.
-  "! <p class="shorttext synchronized" lang="en">Maximum Number of Documents</p>
+  " Maximum number of documents
   DATA max_documents TYPE zmy_count VALUE 100.
 ```
 
