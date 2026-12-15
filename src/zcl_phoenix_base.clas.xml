@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>Phoenix: base class for jobs with retry</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+    <WITH_UNIT_TESTS>X</WITH_UNIT_TESTS>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
+     <CMPNAME>RETRY_COUNT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Number of Retries</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
+     <CMPNAME>RETRY_ENABLED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Retry Enabled</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
+     <CMPNAME>SLEEP_VALUE_S</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Seconds Between Attempts</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

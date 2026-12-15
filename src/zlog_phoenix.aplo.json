@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Phoenix job retry framework",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "subobjects": [
+    {
+      "name": "PHOENIX_LOG",
+      "description": "Attempts of a job"
+    }
+  ]
+}

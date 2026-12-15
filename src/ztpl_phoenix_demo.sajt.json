@@ -1,0 +1,31 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Phoenix: demo job",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_PHOENIX_DEMO"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "FAILING_ATTEMPTS",
+        "value": "1"
+      },
+      {
+        "name": "RETRY_COUNT",
+        "value": "2"
+      },
+      {
+        "name": "RETRY_ENABLED",
+        "value": "X"
+      },
+      {
+        "name": "SLEEP_VALUE_S",
+        "value": "10"
+      }
+    ]
+  }
+}

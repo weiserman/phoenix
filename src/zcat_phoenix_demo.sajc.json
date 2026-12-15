@@ -1,0 +1,52 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Phoenix: demo job",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "className": "ZCL_PHOENIX_JOB_DEMO"
+  },
+  "groups": [
+    {
+      "name": "DEMO",
+      "title": "Demo"
+    },
+    {
+      "name": "RETRY",
+      "title": "Retry"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "FAILING_ATTEMPTS",
+      "title": "Number of attempts that fail",
+      "group": "DEMO"
+    },
+    {
+      "name": "STOP_AT_FIRST_ERROR",
+      "title": "Fail without retry",
+      "group": "DEMO",
+      "screenElement": "checkbox"
+    },
+    {
+      "name": "RETRY_ENABLED",
+      "title": "Retry enabled",
+      "group": "RETRY",
+      "screenElement": "checkbox"
+    },
+    {
+      "name": "RETRY_COUNT",
+      "title": "Number of retries",
+      "group": "RETRY",
+      "enabledByParameter": "RETRY_ENABLED"
+    },
+    {
+      "name": "SLEEP_VALUE_S",
+      "title": "Seconds between attempts",
+      "group": "RETRY",
+      "enabledByParameter": "RETRY_ENABLED"
+    }
+  ]
+}
