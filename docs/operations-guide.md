@@ -4,6 +4,8 @@ How to install Phoenix, monitor its jobs and find out why one failed.
 
 ## Installation
 
+You need SAP S/4HANA 2025 (SAP_BASIS 816) and [abapGit](https://abapgit.org). Phoenix uses released APIs only.
+
 1. Create a package with the language version ABAP for Cloud Development, for example `ZPHOENIX`. On S/4HANA, a package below `ZLOCAL` is fine for a trial. Use a transportable package if the jobs are to reach production. You cannot move the objects between these two software components later.
 2. Create an abapGit repository for `https://github.com/weiserman/phoenix.git` in that package and pull it.
 3. Run the unit tests of the package. All 15 must pass.

@@ -1,6 +1,6 @@
 # Developer guide
 
-How to write, test and schedule a job with Phoenix. You need ADT and a package with the language version ABAP for Cloud Development.
+How to write, test and schedule a job with Phoenix. You need ADT and a package with the language version ABAP for Cloud Development. The same rules are available as ABAP Doc: press F2 on `ZCL_PHOENIX_BASE` or `ZIF_PHOENIX`.
 
 - [1. Write the job](#1-write-the-job)
 - [2. Decide which errors are repeated](#2-decide-which-errors-are-repeated)
@@ -15,6 +15,25 @@ How to write, test and schedule a job with Phoenix. You need ADT and a package w
 
 Inherit from `ZCL_PHOENIX_BASE` and redefine `zif_phoenix~process`. It is abstract, so a job without it does not activate.
 
+```abap
+CLASS zcl_my_job DEFINITION PUBLIC INHERITING FROM zcl_phoenix_base FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    " Company code, becomes a job parameter
+    DATA company_code TYPE zmy_company_code.
+
+    METHODS zif_phoenix~process REDEFINITION.
+ENDCLASS.
+
+CLASS zcl_my_job IMPLEMENTATION.
+  METHOD zif_phoenix~process.
+    log_info( |Reading open items of { company_code }| ).
+    " Business logic. Raise any exception to fail the attempt. Do not commit.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+Press F9 in ADT to try it. The log appears in the console.
+
 ### Parameters
 
 Every public attribute that is not read-only is a job parameter. Give it a DDIC type and a comment that explains it.
@@ -26,6 +45,14 @@ PUBLIC SECTION.
 ```
 
 For values that must be calculated, redefine `zif_phoenix~fill_attribute_defaults`. Phoenix calls it when a job template is created and before a console run. It is not called when a scheduled job starts, because the job gets its values from the template.
+
+Every job inherits these parameters:
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `RETRY_ENABLED` | `X` | Repeat after an error |
+| `RETRY_COUNT` | 2 | Number of retries, so 2 means up to 3 attempts |
+| `SLEEP_VALUE_S` | 120 | Seconds between two attempts |
 
 ### Three rules for `process`
 
