@@ -8,8 +8,30 @@
     <DESCRIPT>Phoenix: contract of a retryable job</DESCRIPT>
     <EXPOSURE>2</EXPOSURE>
     <STATE>1</STATE>
-    <UNICODE>X</UNICODE>
+    <UNICODE>5</UNICODE>
    </VSEOINTERF>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>FILL_ATTRIBUTE_DEFAULTS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Set the default values of the job parameters</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_NEXT_DELAY</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Waiting time before the next attempt</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>IS_RETRYABLE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Can a new attempt solve this error?</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PROCESS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Business logic, called once per attempt</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
   </asx:values>
  </asx:abap>
 </abapGit>

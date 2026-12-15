@@ -25,6 +25,10 @@
       {
         "name": "SLEEP_VALUE_S",
         "value": "10"
+      },
+      {
+        "name": "STOP_AT_FIRST_ERROR",
+        "value": ""
       }
     ]
   }

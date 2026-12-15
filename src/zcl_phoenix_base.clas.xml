@@ -9,24 +9,66 @@
     <STATE>1</STATE>
     <CLSCCINCL>X</CLSCCINCL>
     <FIXPT>X</FIXPT>
-    <UNICODE>X</UNICODE>
+    <UNICODE>5</UNICODE>
     <WITH_UNIT_TESTS>X</WITH_UNIT_TESTS>
    </VSEOCLASS>
    <DESCRIPTIONS>
     <SEOCOMPOTX>
-     <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
+     <CMPNAME>EXPONENTIAL_DELAY</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Doubles sleep_value_s with every attempt</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LOGGER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Log of the current attempt</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LOG_ERROR</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Log an error (does not fail the attempt)</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LOG_EXCEPTION</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Log an exception and its previous exceptions</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LOG_INFO</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Log an information</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LOG_SUCCESS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Log a success</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LOG_WARNING</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Log a warning</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>ON_ATTEMPT_FAILED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Hook: an attempt failed, another one follows</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>ON_FINAL_FAILURE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Hook: the job failed, no further attempt</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
      <CMPNAME>RETRY_COUNT</CMPNAME>
      <LANGU>E</LANGU>
      <DESCRIPT>Number of Retries</DESCRIPT>
     </SEOCOMPOTX>
     <SEOCOMPOTX>
-     <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
      <CMPNAME>RETRY_ENABLED</CMPNAME>
      <LANGU>E</LANGU>
      <DESCRIPT>Retry Enabled</DESCRIPT>
     </SEOCOMPOTX>
     <SEOCOMPOTX>
-     <CLSNAME>ZCL_PHOENIX_BASE</CLSNAME>
      <CMPNAME>SLEEP_VALUE_S</CMPNAME>
      <LANGU>E</LANGU>
      <DESCRIPT>Seconds Between Attempts</DESCRIPT>

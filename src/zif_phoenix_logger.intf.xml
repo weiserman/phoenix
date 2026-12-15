@@ -8,8 +8,15 @@
     <DESCRIPT>Phoenix: log of one attempt</DESCRIPT>
     <EXPOSURE>2</EXPOSURE>
     <STATE>1</STATE>
-    <UNICODE>X</UNICODE>
+    <UNICODE>5</UNICODE>
    </VSEOINTERF>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>ADD_TEXT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Add a text and save the log</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
   </asx:values>
  </asx:abap>
 </abapGit>
