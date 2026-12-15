@@ -80,8 +80,20 @@ Checked on SAP_BASIS 816, language version ABAP for Cloud Development:
 | ATC | Not run |
 | Scheduled demo job, 1 failing attempt | Finished. Attempt 1 failed, attempt 2 succeeded 10 seconds later, one log per attempt |
 | Scheduled demo job, 5 failing attempts | Failed after 3 attempts, as expected, with waiting times of 10 and 20 seconds. The job log shows message 001 of `ZPHOENIX` |
-| Commit and rollback of business data in a scheduled job | Not tested. The demo job changes no data |
+| Commit and rollback of business data in a scheduled job | Passed, see [below](#commit-and-rollback-test) |
 | abapGit pull of this repository | Not run. The objects were created directly through ADT interfaces, and the abapGit files were written to match |
+
+### Commit and rollback test
+
+A temporary job, not part of this repository, changed a test material through the released business object `I_ProductTP_2` and inserted a row into a custom table with ABAP SQL. It ran as a scheduled job with two attempts. The database was checked after each run:
+
+| Case | Job status | Saved in the database |
+|---|---|---|
+| Attempt 1 fails after its changes, attempt 2 succeeds | Finished | Material and row of attempt 2 only |
+| Attempt 1 fails in the commit (material group does not exist), attempt 2 succeeds | Finished | Change and row of attempt 2 only. The log of attempt 1 shows the message of the business object |
+| Both attempts fail after their changes | Failed | Nothing |
+
+The change documents of the material contain one entry per successful attempt and none for the failed ones. A terminated update task was not tested.
 
 ## Not done
 
