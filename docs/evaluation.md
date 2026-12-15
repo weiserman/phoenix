@@ -78,7 +78,9 @@ Checked on SAP_BASIS 816, language version ABAP for Cloud Development:
 | Activation and syntax check | No errors |
 | Unit tests | 15 of 15 passed |
 | ATC | Not run |
-| Scheduled demo job | Not run |
+| Scheduled demo job, 1 failing attempt | Finished. Attempt 1 failed, attempt 2 succeeded 10 seconds later, one log per attempt |
+| Scheduled demo job, 5 failing attempts | Failed after 3 attempts, as expected, with waiting times of 10 and 20 seconds. The job log shows message 001 of `ZPHOENIX` |
+| Commit and rollback of business data in a scheduled job | Not tested. The demo job changes no data |
 | abapGit pull of this repository | Not run. The objects were created directly through ADT interfaces, and the abapGit files were written to match |
 
 ## Not done

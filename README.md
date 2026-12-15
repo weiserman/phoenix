@@ -55,7 +55,7 @@ The same rules are available as ABAP Doc: press F2 on `ZCL_PHOENIX_BASE` or `ZIF
 
 ## Requirements
 
-- SAP S/4HANA 2025 (SAP_BASIS 816), where this version was built and unit tested. It uses released APIs and the language version ABAP for Cloud Development only. SAP BTP ABAP Environment, the target of the original, has not been tested with this version.
+- SAP S/4HANA 2025 (SAP_BASIS 816), where this version was built and tested, see the [test status](docs/evaluation.md#test-status). It uses released APIs and the language version ABAP for Cloud Development only. SAP BTP ABAP Environment, the target of the original, has not been tested with this version.
 - [abapGit](https://abapgit.org) to install it. See the [installation steps](docs/operations-guide.md#installation).
 
 ## Licence

@@ -52,6 +52,8 @@ The *Application Jobs* app shows one status per job, not per attempt:
 
 Every attempt has its own application log, linked to the job. The external ID names the class and the attempt, for example `ZCL_PHOENIX_JOB_DEMO, attempt 2`. The logs expire after 30 days.
 
+A failed job has one more log, written by the job framework itself. It contains the message *Job ... failed after n attempt(s)* with the last error.
+
 | Log entry | Severity | Meaning |
 |---|---|---|
 | Attempt n of m started | Information | First entry of every attempt |
