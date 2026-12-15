@@ -82,7 +82,7 @@ Checked on SAP_BASIS 816, language version ABAP for Cloud Development:
 | Scheduled demo job, 5 failing attempts | Failed after 3 attempts, as expected, with waiting times of 10 and 20 seconds. The job log shows message 001 of `ZPHOENIX` |
 | Commit and rollback of business data in a scheduled job | Passed, see [below](#commit-and-rollback-test) |
 | abapGit pull over the existing objects | Passed with abapGit 1.134.0. No differences afterwards, ABAP for Cloud Development kept, unit tests passed |
-| abapGit pull into an empty package | Not run |
+| abapGit pull into an empty package | Passed with abapGit 1.134.0. All objects were removed first, then installed in one pull. Unit tests and the scheduled demo job passed afterwards |
 
 ### Commit and rollback test
 
