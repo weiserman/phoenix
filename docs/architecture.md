@@ -4,59 +4,13 @@ How Phoenix works inside, for people who want to change it.
 
 ## Structure
 
-```mermaid
-classDiagram
-  class zif_phoenix {
-    <<interface>>
-    process()
-    fill_attribute_defaults()
-    get_next_delay(attempt)
-    is_retryable(error)
-  }
-  class zcl_phoenix_base {
-    <<abstract>>
-    retry_enabled
-    retry_count
-    sleep_value_s
-    #on_attempt_failed()
-    #on_final_failure()
-    #exponential_delay()
-  }
-  class zif_phoenix_logger {
-    <<interface>>
-    add_text(text, severity)
-  }
-  class lif_runtime {
-    <<local interface>>
-    commit()
-    rollback()
-    wait(seconds)
-  }
-  zif_phoenix <|.. zcl_phoenix_base
-  zcl_phoenix_base <|-- YourJob
-  zcl_phoenix_base --> zif_phoenix_logger
-  zcl_phoenix_base --> lif_runtime
-  zif_phoenix_logger <|.. lcl_bali_logger : job
-  zif_phoenix_logger <|.. lcl_console_logger : F9
-  lif_runtime <|.. lcl_runtime
-```
+![Class diagram: your job class inherits from the abstract class zcl_phoenix_base, which implements zif_phoenix. The base class uses zif_phoenix_logger, implemented by lcl_bali_logger and lcl_console_logger, and lif_runtime, implemented by lcl_runtime.](images/class-structure.svg)
 
 `ZIF_PHOENIX` includes the SAP interfaces `IF_APJ_RT_RUN` (run a job), `IF_APJ_DT_DEFAULTS` (defaults of a template) and `IF_OO_ADT_CLASSRUN` (F9). A job class never has to know them.
 
 ## The retry loop
 
-```mermaid
-flowchart TB
-  S([execute]) --> L[New log for the attempt]
-  L --> P[process]
-  P -- no error --> C[Commit]
-  C -- saved --> OK([Job finished])
-  P -- exception --> R[Roll back]
-  C -- failed --> R
-  R --> Q{Stop exception,<br/>no attempt left or<br/>not retryable?}
-  Q -- yes --> E[Log error] --> HF[on_final_failure] --> X([cx_apj_rt_content:<br/>job failed])
-  Q -- no --> W[Log warning] --> HA[on_attempt_failed] --> D[Wait] --> L
-```
+![The retry loop: new log, process, commit, job finished. After an exception or a failed commit, Phoenix rolls back. On a stop exception, if no attempt is left or if the error is not retryable, it logs the error, calls on_final_failure and the job fails. Otherwise it logs a warning, calls on_attempt_failed, waits and starts the next attempt.](images/retry-loop.svg)
 
 ## Design decisions
 

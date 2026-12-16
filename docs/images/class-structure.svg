@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 564" width="1000" height="564" role="img" aria-labelledby="title desc">
+  <title id="title">Classes and interfaces of Phoenix</title>
+  <desc id="desc">The abstract class zcl_phoenix_base implements zif_phoenix. Your job class inherits from it. The base class uses zif_phoenix_logger, implemented by lcl_bali_logger for jobs and lcl_console_logger for F9, and the local interface lif_runtime, implemented by lcl_runtime.</desc>
+  <style>
+    text { font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #1d2d3e; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 600; }
+    .s { font-size: 13px; fill: #556b82; }
+    .m { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 13px; }
+    .w, .w.s { fill: #ffffff; }
+    .l { font-size: 13px; font-weight: 600; fill: #556b82; }
+    .card { fill: #ffffff; stroke: #d5dde5; }
+    .step { fill: #f4f7fa; stroke: #a9b8c6; stroke-width: 1.5; }
+    .ask { fill: #e8f2fc; stroke: #0a6ed1; stroke-width: 1.5; }
+    .own { fill: #0a6ed1; stroke: #0a6ed1; stroke-width: 1.5; }
+    .good { fill: #e9f6ee; stroke: #2b8a53; stroke-width: 1.5; }
+    .undo { fill: #fef4e3; stroke: #d08a16; stroke-width: 1.5; }
+    .bad { fill: #fcecec; stroke: #c9403c; stroke-width: 1.5; }
+    .head { fill: #1b3a57; }
+    .headi { fill: #0a6ed1; }
+    .headl { fill: #556b82; }
+    .box { fill: #ffffff; stroke: #a9b8c6; stroke-width: 1.5; }
+    .sep { stroke: #d5dde5; }
+    .line { fill: none; stroke: #556b82; stroke-width: 1.75; stroke-linejoin: round; }
+    .dash { stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#556b82"/></marker>
+    <marker id="parent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 7L1 13z" fill="#ffffff" stroke="#556b82" stroke-width="1.6"/></marker>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="999" height="563" rx="12"/>
+  <rect class="box" x="30" y="30" width="260" height="144" rx="8"/>
+  <path class="headi" d="M30 38a8 8 0 0 1 8 -8h244a8 8 0 0 1 8 8v42h-260z"/>
+  <text class="c s w" x="160.0" y="50">Interface</text>
+  <text class="c m b w" x="160.0" y="69">zif_phoenix</text>
+  <text class="m" x="46" y="102">process()</text>
+  <text class="m" x="46" y="122">fill_attribute_defaults()</text>
+  <text class="m" x="46" y="142">get_next_delay( attempt )</text>
+  <text class="m" x="46" y="162">is_retryable( error )</text>
+  <rect class="box" x="30" y="230" width="260" height="198" rx="8"/>
+  <path class="head" d="M30 238a8 8 0 0 1 8 -8h244a8 8 0 0 1 8 8v42h-260z"/>
+  <text class="c s w" x="160.0" y="250">Abstract class</text>
+  <text class="c m b w" x="160.0" y="269">zcl_phoenix_base</text>
+  <text class="m" x="46" y="302">retry_enabled</text>
+  <text class="m" x="46" y="322">retry_count</text>
+  <text class="m" x="46" y="342">sleep_value_s</text>
+  <path class="sep" d="M30 354H290"/>
+  <text class="m" x="46" y="376"># on_attempt_failed()</text>
+  <text class="m" x="46" y="396"># on_final_failure()</text>
+  <text class="m" x="46" y="416"># exponential_delay()</text>
+  <path class="line dash" d="M160 230V176" marker-end="url(#parent)"/>
+  <path class="line" d="M160 478V430" marker-end="url(#parent)"/>
+  <rect class="own" x="30" y="478" width="260" height="56" rx="8"/>
+  <text class="c b w" x="160" y="501">Your job class</text>
+  <text class="c s w" x="160" y="521">Your business logic</text>
+  <rect class="box" x="400" y="105" width="240" height="84" rx="8"/>
+  <path class="headi" d="M400 113a8 8 0 0 1 8 -8h224a8 8 0 0 1 8 8v42h-240z"/>
+  <text class="c s w" x="520.0" y="125">Interface</text>
+  <text class="c m b w" x="520.0" y="144">zif_phoenix_logger</text>
+  <text class="m" x="416" y="177">add_text( text, severity )</text>
+  <rect class="box" x="400" y="315" width="240" height="124" rx="8"/>
+  <path class="headl" d="M400 323a8 8 0 0 1 8 -8h224a8 8 0 0 1 8 8v42h-240z"/>
+  <text class="c s w" x="520.0" y="335">Local interface</text>
+  <text class="c m b w" x="520.0" y="354">lif_runtime</text>
+  <text class="m" x="416" y="387">commit()</text>
+  <text class="m" x="416" y="407">rollback()</text>
+  <text class="m" x="416" y="427">wait( seconds )</text>
+  <path class="line" d="M290 290H345V147H398" marker-end="url(#arrow)"/>
+  <path class="line" d="M290 377H398" marker-end="url(#arrow)"/>
+  <rect class="step" x="760" y="75" width="210" height="56" rx="8"/>
+  <text class="c m b" x="865" y="98">lcl_bali_logger</text>
+  <text class="c s" x="865" y="118">For scheduled jobs</text>
+  <rect class="step" x="760" y="165" width="210" height="56" rx="8"/>
+  <text class="c m b" x="865" y="188">lcl_console_logger</text>
+  <text class="c s" x="865" y="208">For F9 in ADT</text>
+  <path class="line dash" d="M760 103H700V147"/>
+  <path class="line dash" d="M760 193H700V147"/>
+  <path class="line dash" d="M700 147H642" marker-end="url(#parent)"/>
+  <rect class="step" x="760" y="349" width="210" height="56" rx="8"/>
+  <text class="c m b" x="865" y="372">lcl_runtime</text>
+  <text class="c s" x="865" y="392">SAP database and waiting</text>
+  <path class="line dash" d="M760 377H642" marker-end="url(#parent)"/>
+  <path class="line dash" d="M400 514H450" marker-end="url(#parent)"/>
+  <text class="s" x="460" y="519">implements</text>
+  <path class="line" d="M570 514H620" marker-end="url(#parent)"/>
+  <text class="s" x="630" y="519">inherits from</text>
+  <path class="line" d="M750 514H800" marker-end="url(#arrow)"/>
+  <text class="s" x="810" y="519">uses</text>
+  <text class="s" x="870" y="519">#  protected</text>
+</svg>
