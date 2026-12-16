@@ -1,4 +1,4 @@
-"! <p class="shorttext synchronized" lang="en">Phoenix: fail the job without further attempts</p>
+"! Phoenix: fail the job without further attempts
 "!
 "! Raise it with a text (parameter reason), with a message (addition MESSAGE) or as a
 "! wrapper of another exception (parameter previous).
@@ -12,7 +12,7 @@ CLASS zcx_phoenix_stop_retry DEFINITION
     INTERFACES if_t100_message.
     INTERFACES if_t100_dyn_msg.
 
-    "! <p class="shorttext synchronized" lang="en">Text without a message class</p>
+    "! Text without a message class
     DATA reason TYPE string READ-ONLY.
 
     METHODS constructor IMPORTING textid    LIKE if_t100_message=>t100key OPTIONAL

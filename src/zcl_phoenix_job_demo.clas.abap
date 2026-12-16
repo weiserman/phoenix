@@ -1,4 +1,4 @@
-"! <p class="shorttext synchronized" lang="en">Phoenix: demo job</p>
+"! Phoenix: demo job
 "!
 "! Fails a given number of times with an error that a retry can solve, then succeeds.
 "! Changes no data. Run it with F9 or with job template ZTPL_PHOENIX_DEMO.
@@ -9,10 +9,10 @@ CLASS zcl_phoenix_job_demo DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    "! <p class="shorttext synchronized" lang="en">Number of Attempts That Fail</p>
+    "! Number of Attempts That Fail
     DATA failing_attempts TYPE zde_phoenix_retries VALUE 1.
 
-    "! <p class="shorttext synchronized" lang="en">Fail Without Retry</p>
+    "! Fail Without Retry
     DATA stop_at_first_error TYPE zde_phoenix_retry_enabled VALUE ' '.
 
     METHODS zif_phoenix~process                 REDEFINITION.
