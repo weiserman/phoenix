@@ -1,37 +1,14 @@
 "! <p class="shorttext synchronized" lang="en">Phoenix: base class for jobs with retry</p>
 "!
-"! Base class for application jobs that repeat their work after an error. A job inherits
-"! from it and redefines <em>zif_phoenix~process</em>; everything else is optional.
+"! A job inherits from this class and redefines zif_phoenix~process. Everything else is
+"! optional. Every changeable public attribute of the job class is a job parameter.
 "!
-"! <h2>Job parameters</h2>
-"! <p>Every changeable public attribute of the subclass is a job parameter. Set default
-"! values with VALUE or in <em>zif_phoenix~fill_attribute_defaults</em>. Inherited:</p>
-"! <ul>
-"! <li><strong>retry_enabled</strong>: repeat after an error</li>
-"! <li><strong>retry_count</strong>: number of retries, so retry_count + 1 attempts; a
-"!     negative value counts as 0</li>
-"! <li><strong>sleep_value_s</strong>: seconds between two attempts</li>
-"! </ul>
+"! Every attempt has its own application log. A successful attempt is committed. A failed
+"! attempt is rolled back, then the next one starts after a waiting time. The job fails
+"! if no attempt is left or if a new attempt cannot solve the error.
 "!
-"! <h2>One attempt</h2>
-"! <ol>
-"! <li>A new application log is created (object ZLOG_PHOENIX) and linked to the job.</li>
-"! <li><em>process</em> runs. After a success the framework commits and the job ends. A failed
-"!     commit counts as a failed attempt.</li>
-"! <li>After an error the framework rolls back and logs the exception with its causes.</li>
-"! <li>The job fails at once if <em>zcx_phoenix_stop_retry</em> was raised, if
-"!     <em>zif_phoenix~is_retryable</em> returns false or if no attempt is left:
-"!     <em>on_final_failure</em> is called and cx_apj_rt_content is raised.</li>
-"! <li>Otherwise <em>on_attempt_failed</em> is called and the next attempt starts after
-"!     <em>zif_phoenix~get_next_delay</em> seconds.</li>
-"! </ol>
-"!
-"! <h2>Limits</h2>
-"! <ul>
-"! <li>The job occupies a background work process while it waits. Keep the waiting times short.</li>
-"! <li>A short dump or a system restart ends the job; the remaining attempts are lost.</li>
-"! <li>An attempt repeats the whole job. Use ABAP-PRC if single objects must be repeated.</li>
-"! </ul>
+"! The job occupies a background work process while it waits, so keep the waiting times
+"! short. A short dump ends the job without further attempts.
 CLASS zcl_phoenix_base DEFINITION
   PUBLIC
   ABSTRACT

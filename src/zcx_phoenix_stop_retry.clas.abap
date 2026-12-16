@@ -1,11 +1,7 @@
 "! <p class="shorttext synchronized" lang="en">Phoenix: fail the job without further attempts</p>
 "!
-"! Three ways to raise it:
-"! <ul>
-"! <li>With a text: RAISE EXCEPTION NEW zcx_phoenix_stop_retry( reason = `Customizing is missing` )</li>
-"! <li>With a message: RAISE EXCEPTION TYPE zcx_phoenix_stop_retry MESSAGE e001(zmy_messages)</li>
-"! <li>As wrapper: RAISE EXCEPTION NEW zcx_phoenix_stop_retry( previous = error )</li>
-"! </ul>
+"! Raise it with a text (parameter reason), with a message (addition MESSAGE) or as a
+"! wrapper of another exception (parameter previous).
 CLASS zcx_phoenix_stop_retry DEFINITION
   PUBLIC
   INHERITING FROM cx_static_check
