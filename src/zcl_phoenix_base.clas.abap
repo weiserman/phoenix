@@ -1,4 +1,4 @@
-"! <p class="shorttext synchronized" lang="en">Phoenix: base class for jobs with retry</p>
+"! Phoenix: base class for jobs with retry
 "!
 "! A job inherits from this class and redefines zif_phoenix~process. Everything else is
 "! optional. Every changeable public attribute of the job class is a job parameter.
@@ -17,39 +17,39 @@ CLASS zcl_phoenix_base DEFINITION
   PUBLIC SECTION.
     INTERFACES zif_phoenix ABSTRACT METHODS process.
 
-    "! <p class="shorttext synchronized" lang="en">Retry Enabled</p>
+    "! Retry Enabled
     DATA retry_enabled TYPE zde_phoenix_retry_enabled VALUE 'X'.
 
-    "! <p class="shorttext synchronized" lang="en">Number of Retries</p>
+    "! Number of Retries
     DATA retry_count TYPE zde_phoenix_retries VALUE 2.
 
-    "! <p class="shorttext synchronized" lang="en">Seconds Between Attempts</p>
+    "! Seconds Between Attempts
     DATA sleep_value_s TYPE zde_phoenix_sleep VALUE 120.
 
   PROTECTED SECTION.
-    "! <p class="shorttext synchronized" lang="en">Log of the current attempt</p>
+    "! Log of the current attempt
     DATA logger TYPE REF TO zif_phoenix_logger.
 
-    "! <p class="shorttext synchronized" lang="en">Log an information</p>
+    "! Log an information
     METHODS log_info IMPORTING !message TYPE csequence.
 
-    "! <p class="shorttext synchronized" lang="en">Log a warning</p>
+    "! Log a warning
     METHODS log_warning IMPORTING !message TYPE csequence.
 
-    "! <p class="shorttext synchronized" lang="en">Log an error (does not fail the attempt)</p>
+    "! Log an error (does not fail the attempt)
     METHODS log_error IMPORTING !message TYPE csequence.
 
-    "! <p class="shorttext synchronized" lang="en">Log a success</p>
+    "! Log a success
     METHODS log_success IMPORTING !message TYPE csequence.
 
-    "! <p class="shorttext synchronized" lang="en">Log an exception and its previous exceptions</p>
+    "! Log an exception and its previous exceptions
     "!
     "! @parameter error    | Exception to log
     "! @parameter severity | One of if_bali_constants=>c_severity_*
     METHODS log_exception IMPORTING !error   TYPE REF TO cx_root
                                     severity TYPE symsgty DEFAULT if_bali_constants=>c_severity_error.
 
-    "! <p class="shorttext synchronized" lang="en">Hook: an attempt failed, another one follows</p>
+    "! Hook: an attempt failed, another one follows
     "!
     "! Redefine it for notifications. The framework commits afterwards. An exception is
     "! logged and has no effect on the job.
@@ -64,9 +64,9 @@ CLASS zcl_phoenix_base DEFINITION
                                         delay          TYPE i
                               RAISING   cx_root.
 
-    "! <p class="shorttext synchronized" lang="en">Hook: the job failed, no further attempt</p>
+    "! Hook: the job failed, no further attempt
     "!
-    "! Same rules as {@link zcl_phoenix_base.METH:on_attempt_failed}.
+    "! Same rules as on_attempt_failed.
     "!
     "! @parameter attempts | Number of attempts made
     "! @parameter error    | Exception of the last attempt
@@ -74,7 +74,7 @@ CLASS zcl_phoenix_base DEFINITION
                                        !error   TYPE REF TO cx_root
                              RAISING   cx_root.
 
-    "! <p class="shorttext synchronized" lang="en">Doubles sleep_value_s with every attempt</p>
+    "! Doubles sleep_value_s with every attempt
     "!
     "! For use in a redefinition of zif_phoenix~get_next_delay.
     "!
